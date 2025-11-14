@@ -1,0 +1,15 @@
+
+@import "tailwindcss";
+
+html, body, #root { height: 100%; }
+
+
+/* global font and small tweaks */
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+
+
+/* subtle product hover effect: fade up */
+.group:hover .group-hover\:translate-y-0 { transform: translateY(0); }
+
+
+/* ensure dropdowns have crisp borders */

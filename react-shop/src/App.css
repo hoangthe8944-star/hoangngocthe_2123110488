@@ -1,0 +1,241 @@
+/* src/App.css */
+body {
+  font-family: sans-serif;
+  margin: 20px;
+  background-color: #f4f4f4;
+}
+
+nav ul {
+  list-style-type: none;
+  padding: 0;
+  display: flex;
+  background-color: #333;
+  margin-bottom: 20px;
+}
+
+nav li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+nav li a:hover {
+  background-color: #111;
+}
+
+h1, h2 {
+  color: #333;
+}
+
+form {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+form div {
+  margin-bottom: 15px;
+}
+
+form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="number"],
+form textarea,
+form select {
+  width: calc(100% - 22px);
+}
+
+
+
+/* ... (các style đã có) ... */
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden; /* Ensures rounded corners apply to content */
+}
+
+.product-table th,
+.product-table td {
+  border: 1px solid #ddd;
+  padding: 12px 15px;
+  text-align: left;
+}
+
+.product-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+  color: #333;
+  text-transform: uppercase;
+  font-size: 0.9em;
+}
+
+.product-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.product-table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+.product-table td button {
+  margin-right: 5px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.product-table td button:nth-of-type(1) { /* Detail */
+  background-color: #4CAF50; /* Green */
+  color: white;
+}
+.product-table td button:nth-of-type(2) { /* Edit */
+  background-color: #008CBA; /* Blue */
+  color: white;
+}
+.product-table td button:nth-of-type(3) { /* Delete */
+  background-color: #f44336; /* Red */
+  color: white;
+}
+
+.product-table td button:hover {
+  opacity: 0.8;
+}
+.product-table img {
+  border-radius: 8px;
+  box-shadow: 0 0 4px rgba(0,0,0,0.2);
+}
+
+.product-table img:hover {
+  opacity: 0.8;
+}
+/* src/components/Navbar.css */
+
+/*
+ * Sử dụng biến CSS để dễ dàng tùy chỉnh toàn bộ giao diện
+ */
+:root {
+  --admin-bg: #2c3e50; /* Màu nền xanh đậm chuyên nghiệp */
+  --admin-text: #ecf0f1; /* Màu chữ trắng ngà, dễ nhìn */
+  --admin-primary: #3498db; /* Màu nhấn (active/hover) xanh dương */
+  --admin-border: #34495e; /* Màu viền/phân cách */
+  --admin-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/*
+ * Container chính của Navbar
+ */
+.admin-navbar {
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
+  padding: 0 30px; /* Padding ngang */
+  box-shadow: var(--admin-shadow);
+  height: 65px; /* Chiều cao cố định */
+  display: flex;
+  align-items: center;
+  position: sticky; /* Dính lại khi cuộn trang */
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/*
+ * Logo/Tên của trang Admin
+ */
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navbar-brand:hover {
+  color: var(--admin-primary);
+}
+
+/*
+ * Danh sách các link điều hướng
+ */
+.navbar-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/*
+ * Từng link điều hướng
+ */
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  height: 65px; /* Cùng chiều cao với navbar để căn giữa */
+  color: var(--admin-text);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* 
+ * Hiệu ứng gạch chân khi hover 
+ */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background-color: var(--admin-primary);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--admin-border);
+  color: #fff;
+}
+
+.nav-link:hover::after {
+  width: 100%; /* Gạch chân chạy ra khi hover */
+}
+
+/*
+ * QUAN TRỌNG: Đây là kiểu của link khi đang active
+ * NavLink sẽ tự động thêm class "active"
+ */
+.nav-link.active {
+  background-color: var(--admin-primary);
+  color: #fff;
+}
+
+/* Bỏ hiệu ứng gạch chân của active link đi để không bị trùng */
+.nav-link.active::after {
+  display: none;
+}

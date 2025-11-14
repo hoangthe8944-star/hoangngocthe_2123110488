@@ -1,0 +1,1017 @@
+/* src/styles/index.css */
+
+/* ============================
+   Tailwind directives (required)
+   ============================ */
+@tailwind utilities;
+@import "tailwindcss/base";
+/* ============================
+   Google Font - Montserrat
+   ============================ */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap');
+
+/* ============================
+   Theme variables
+   ============================ */
+:root {
+    --pop-red: #ae0001;
+    /* đỏ đô (điểm nhấn) */
+    --pop-dark: #2b2b2b;
+    /* xám than chì */
+    --pop-gray: #6b6b6b;
+    /* xám nhẹ */
+    --bg: #ffffff;
+    /* nền chính */
+    --muted: #f5f5f5;
+    /* background card */
+    --pastel: #ffeef0;
+    /* pastel nhẹ (hồng) */
+    --container-max: 1200px;
+    --radius: 10px;
+    --transition: 200ms cubic-bezier(.2, .9, .3, 1);
+}
+
+/* ============================
+   Base / Reset tweaks
+   ============================ */
+html,
+body,
+#root {
+    height: 100%;
+    background: var(--bg);
+    color: var(--pop-dark);
+    font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tailwind's container wrapper: full-width but centered with side margins */
+.container-centered {
+    max-width: var(--container-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Utility for subtle dividers */
+.u-divider {
+    height: 1px;
+    background: rgba(43, 43, 43, 0.06);
+    width: 100%;
+    margin: 12px 0;
+}
+
+/* ============================
+   Header
+   ============================ */
+.site-header {
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    backdrop-filter: blur(3px);
+}
+
+.site-header .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+}
+
+/* Logo */
+.site-logo {
+    font-weight: 700;
+    color: var(--pop-red);
+    font-size: 1.4rem;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+
+}
+
+/* Primary nav */
+.primary-nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    font-size: 0.95rem;
+    color: var(--pop-dark);
+    cursor: pointer;
+}
+
+/* Category item that opens dropdown */
+.nav-item {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Dropdown: vertical list, appears on hover */
+.nav-item .dropdown {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: calc(100% + 10px);
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(43, 43, 43, 0.06);
+    border: 1px solid rgba(43, 43, 43, 0.04);
+    min-width: 200px;
+    overflow: hidden;
+    z-index: 80;
+}
+
+/* show on hover (also works with JS toggles) */
+.nav-item:hover .dropdown,
+.nav-item:focus-within .dropdown {
+    display: block;
+}
+
+/* dropdown list items */
+.dropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+}
+
+.dropdown li {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: var(--pop-dark);
+    cursor: pointer;
+}
+
+.dropdown li:hover {
+    background: var(--muted);
+}
+
+/* Search placeholder */
+.header-search {
+    min-width: 200px;
+    max-width: 360px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.03);
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    color: var(--pop-gray);
+}
+
+/* Account dropdown (dark background like sample) */
+.account-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    background: transparent;
+}
+
+.account-panel {
+    /* XÓA DÒNG "display: none;" Ở ĐÂY */
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: 220px;
+    background: var(--pop-dark);
+    color: white;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    z-index: 90;
+}
+
+.account-panel ul {
+    margin: 0;
+    padding: 6px 0;
+    list-style: none;
+}
+
+.account-panel li {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    opacity: 0.95;
+    cursor: pointer;
+}
+
+.account-panel li:hover {
+    background: rgba(174, 0, 1, 0.12);
+}
+
+
+/* ============================
+   Banner (swiper wrapper)
+   ============================ */
+.banner {
+    max-width: 1300px;
+    /* Ngăn tràn toàn màn hình */
+    margin-left: auto;
+    /* Căn giữa */
+    margin-right: auto;
+    /* Căn giữa */
+    height: 400px;
+    /* Bạn có thể thay đổi */
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* slide content placeholder */
+.banner .slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    background: linear-gradient(180deg, rgba(250, 250, 250, 1), rgba(245, 245, 245, 1));
+    color: var(--pop-dark);
+    text-align: center;
+    padding: 30px;
+}
+
+/* banner typography */
+.banner .title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.banner .sub {
+    font-size: 1rem;
+    color: var(--pop-gray);
+}
+
+/* Swiper arrows override (if using Swiper) */
+.swiper-button-next,
+.swiper-button-prev {
+    color: var(--pop-dark);
+    background: rgba(255, 255, 255, 0.75);
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(43, 43, 43, 0.06);
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    font-size: 16px;
+}
+
+/* pagination bullets */
+.swiper-pagination-bullet {
+    background: rgba(43, 43, 43, 0.2);
+    opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--pop-red);
+}
+
+/* ============================
+   Section headings like 'New Arrivals'
+   ============================ */
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    margin: 20px 0 12px;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    color: var(--pop-dark);
+}
+
+.section-heading .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--pop-red);
+    border-radius: 50%;
+}
+
+/* ============================
+   Product Grid
+   ============================ */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+/* larger screens */
+@media(min-width:640px) {
+    .product-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+@media(min-width:1024px) {
+    .product-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* individual product card */
+.product-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(43, 43, 43, 0.04);
+    transition: transform var(--transition), box-shadow var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(43, 43, 43, 0.06);
+}
+
+/* image area */
+.product-card .media {
+    position: relative;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--muted);
+}
+
+/* placeholder image style */
+.product-card .media img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* overlay that fades up from bottom on hover */
+.product-card .overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    transform: translateY(12px);
+    opacity: 0;
+    transition: transform var(--transition), opacity var(--transition);
+    pointer-events: none;
+}
+
+.product-card:hover .overlay {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* overlay background subtle */
+.product-card .overlay .inner {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72));
+    border-radius: 8px;
+    padding: 6px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* overlay buttons */
+.btn-like,
+.btn-cart {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(43, 43, 43, 0.06);
+    background: transparent;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn-like:hover,
+.btn-cart:hover {
+    transform: translateY(-3px);
+    color: white;
+    background: var(--pop-red);
+    border-color: transparent;
+}
+
+/* product body */
+.product-card .body {
+    padding: 14px;
+    text-align: center;
+}
+
+.product-card .title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--pop-dark);
+    margin-bottom: 6px;
+}
+
+.product-card .price {
+    color: var(--pop-gray);
+    font-weight: 600;
+}
+
+/* small badge like \"ĐẶT TRƯỚC\" */
+.badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--pop-red);
+    color: #fff;
+    padding: 6px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(174, 0, 1, 0.12);
+    cursor: pointer;
+}
+
+/* ============================
+   Utility: small screenshots/collection grid
+   ============================ */
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+@media(min-width:768px) {
+    .collection-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* small poster item */
+.poster {
+    border-radius: 8px;
+    overflow: hidden;
+    height: 120px;
+    background: linear-gradient(180deg, #fff, #fafafa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================
+   Footer / misc
+   ============================ */
+.site-footer {
+    margin-top: 40px;
+    padding: 30px 0;
+    background: transparent;
+    border-top: 1px solid rgba(43, 43, 43, 0.04);
+    color: var(--pop-gray);
+    font-size: 0.95rem;
+}
+
+/* ============================
+   Responsive tweaks
+   ============================ */
+@media(max-width:1024px) {
+    .banner .title {
+        font-size: 1.6rem;
+    }
+
+    .site-logo {
+        font-size: 1.1rem;
+    }
+
+    .header-search {
+        display: none;
+    }
+
+    .product-card .media {
+        height: 180px;
+    }
+}
+
+@media(max-width:640px) {
+    .site-header .header-inner {
+        padding: 12px 0;
+        gap: 10px;
+    }
+
+    .primary-nav {
+        display: none;
+    }
+
+    /* mobile menu can be added with JS */
+    .product-grid {
+        gap: 12px;
+    }
+}
+
+/* ============================
+   Accessibility helpers
+   ============================ */
+.visually-hidden {
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+}
+
+/* ============================
+   Small helpers for consistent spacing
+   ============================ */
+.mt-sm {
+    margin-top: 8px;
+}
+
+.mb-sm {
+    margin-bottom: 8px;
+}
+
+.px-4 {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.text-muted {
+    color: var(--pop-gray);
+    font-weight: 500;
+}
+
+
+/* Container */
+.login-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.08);
+  padding: 24px;
+  max-width: 520px;
+  margin: 24px auto;
+  color: #222;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Header/title */
+.login-card .mb-6 {
+  margin-bottom: 1.5rem;
+}
+.login-card h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+  color: #111827;
+}
+.login-card p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* Form spacing */
+.login-card form { gap: 1rem; display: flex; flex-direction: column; }
+
+/* Label */
+.login-card label.block { display: block; font-size: 0.95rem; color: #374151; }
+
+/* Inputs */
+.login-card input[type="email"],
+.login-card input[type="password"],
+.login-card .header-search,
+.login-card input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(17,24,39,0.08);
+  background: #fff;
+  font-size: 0.95rem;
+  transition: box-shadow .15s ease, border-color .15s ease, transform .08s ease;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.login-card input:focus {
+  border-color: rgba(59,130,246,0.9); /* blue-500 */
+  box-shadow: 0 6px 18px rgba(59,130,246,0.08);
+  transform: translateY(-1px);
+}
+
+/* Password toggle button inside relative wrapper */
+.login-card .relative { position: relative; }
+.login-card .relative button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  font-size: 0.85rem;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+/* Checkbox row */
+.login-card .flex.items-center {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:0.95rem;
+}
+.login-card input[type="checkbox"] { width: 16px; height: 16px; }
+
+/* Buttons */
+.login-card button[type="submit"] {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #2563eb; /* blue-600 */
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .15s ease, transform .08s ease, box-shadow .12s ease;
+}
+.login-card button[type="submit"]:hover { background: #1e40af; transform: translateY(-1px); }
+.login-card button[type="submit"]:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+/* Link-style switch */
+.login-card .text-blue-500 { color: #2563eb; cursor: pointer; text-decoration: underline; }
+
+/* Messages */
+.login-card .text-sm.text-red-600 {
+  color: #dc2626;
+  background: rgba(220,38,38,0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.login-card .text-sm.text-green-600 {
+  color: #16a34a;
+  background: rgba(16,185,129,0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 640px) {
+  .login-card { padding: 18px; margin: 12px; border-radius: 12px; }
+  .login-card h1 { font-size: 1.4rem; }
+  .login-card input { padding: 9px 10px; }
+  .login-card button[type="submit"] { padding: 10px; font-size: 0.95rem; }
+}
+
+/* src/styles/register.css */
+
+/* Root card */
+.register-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.06);
+  padding: 24px;
+  max-width: 520px;
+  margin: 24px auto;
+  color: #111827;
+  font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Header/title */
+.register-card .mb-6 {
+  margin-bottom: 1.5rem;
+}
+.register-card h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+  color: #111827;
+}
+.register-card p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* Form layout */
+.register-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Labels */
+.register-card label.block {
+  display: block;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+/* Inputs */
+.register-card input[type="text"],
+.register-card input[type="email"],
+.register-card input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(17,24,39,0.08);
+  background: #fff;
+  font-size: 0.95rem;
+  transition: box-shadow .15s ease, border-color .15s ease, transform .08s ease;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.register-card input:focus {
+  border-color: rgba(16,185,129,0.9); /* green focus */
+  box-shadow: 0 6px 18px rgba(16,185,129,0.06);
+  transform: translateY(-1px);
+}
+
+/* Checkbox row */
+.register-card .flex.items-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+.register-card input[type="checkbox"] { width: 16px; height: 16px; }
+
+/* Buttons */
+.register-card button[type="submit"] {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #16a34a; /* green-600 */
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .15s ease, transform .08s ease, box-shadow .12s ease;
+}
+.register-card button[type="submit"]:hover { background: #15803d; transform: translateY(-1px); }
+.register-card button[type="submit"]:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+/* Toggle show password button (inside .relative wrapper) */
+.register-card .relative { position: relative; }
+.register-card .relative button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  font-size: 0.85rem;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+/* Message styles */
+.register-card .text-sm.text-red-600 {
+  color: #dc2626;
+  background: rgba(220,38,38,0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.register-card .text-sm.text-green-600 {
+  color: #16a34a;
+  background: rgba(16,185,129,0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* small note / link */
+.register-card .text-center .underline {
+  color: #16a34a;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* responsive tweaks */
+@media (max-width: 640px) {
+  .register-card { padding: 18px; margin: 12px; border-radius: 12px; }
+  .register-card h1 { font-size: 1.2rem; }
+  .register-card input { padding: 9px 10px; }
+  .register-card button[type="submit"] { padding: 10px; font-size: 0.95rem; }
+}
+
+.profile-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", sans-serif;
+}
+
+.profile-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.profile-info p {
+  font-size: 16px;
+  padding: 6px 0;
+}
+
+.profile-info strong {
+  color: #444;
+}
+
+.orders-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 20px 0 10px;
+  color: #444;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eaeaea;
+  text-align: center;
+}
+
+.orders-table thead {
+  background-color: #f7f7f7;
+  font-weight: 600;
+}
+
+.orders-table tr:hover {
+  background-color: #f1f1f1;
+  transition: background-color 0.3s ease;
+}
+
+.no-orders {
+  text-align: center;
+  padding: 20px;
+  color: #555;
+  font-style: italic;
+}
+/* Profile.css */
+
+.profile-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.profile-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.profile-info p {
+    margin: 8px 0;
+    font-size: 1rem;
+}
+
+.profile-info button {
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.profile-edit-form input {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.profile-edit-form label {
+    font-weight: 600;
+}
+
+.profile-edit-form button {
+    cursor: pointer;
+}
+
+.orders-title {
+    font-size: 1.5rem;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.orders-table th,
+.orders-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+.orders-table th {
+    background-color: #f0f0f0;
+    font-weight: 600;
+}
+
+.orders-table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.orders-table tr:hover {
+    background-color: #f1f7ff;
+}
+
+.no-orders {
+    margin-top: 12px;
+    font-style: italic;
+    color: #555;
+}
+
+/* Buttons */
+button {
+    transition: all 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.bg-blue-500 {
+    background-color: #3b82f6;
+}
+
+.bg-green-500 {
+    background-color: #10b981;
+}
+
+.bg-gray-400 {
+    background-color: #9ca3af;
+}
+
+.text-white {
+    color: white;
+}
+
+.px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.py-2 {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.rounded {
+    border-radius: 0.375rem;
+}
+
+.mt-2 {
+    margin-top: 0.5rem;
+}
+
+.mt-6 {
+    margin-top: 1.5rem;
+}
+
+.space-x-2 > * + * {
+    margin-left: 0.5rem;
+}
+
+.space-y-2 > * + * {
+    margin-top: 0.5rem;
+}
+

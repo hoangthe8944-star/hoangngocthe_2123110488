@@ -1,0 +1,126 @@
+/* ---- CSS Nâng Cấp cho Menu Đa Cấp ---- */
+
+/* 
+ * Sử dụng biến (variables) để dễ dàng thay đổi màu sắc, bóng đổ...
+ * Đây là một cách làm hiện đại và tiện lợi.
+ */
+:root {
+  --menu-background: #ffffff;
+  --menu-text-color: #2c3e50; /* Màu chữ tối hơn, dễ đọc hơn */
+  --menu-hover-bg: #f5f7fa;   /* Màu nền khi hover tinh tế hơn */
+  --menu-hover-text: #007bff; /* Thêm màu nhấn khi hover */
+  --menu-border-color: #e8eaed;
+  --menu-shadow: 0 10px 25px rgba(0, 0, 0, 0.1), 0 5px 10px rgba(0, 0, 0, 0.04);
+  --menu-border-radius: 10px;
+  --menu-transition-speed: 0.25s; /* Tốc độ hiệu ứng */
+}
+
+/* 
+ * Container chính của dropdown
+ * - Dùng min-width thay vì width để menu tự dãn ra nếu nội dung dài.
+ * - Tăng padding và border-radius cho cảm giác mềm mại hơn.
+ * - Bóng đổ (box-shadow) được làm tinh tế hơn.
+ */
+.category-menu-dropdown {
+  position: absolute;
+  background-color: var(--menu-background);
+  box-shadow: var(--menu-shadow);
+  border: 1px solid var(--menu-border-color);
+  border-radius: var(--menu-border-radius);
+  margin-top: 10px;
+  padding: 10px 0; /* Tăng padding dọc */
+  min-width: 400px; /* Tăng chiều rộng tối thiểu */
+  max-width: 500px; /* Thêm giới hạn để không quá rộng */
+  z-index: 1000;
+  list-style: none;
+  opacity: 0; /* Chuẩn bị cho hiệu ứng xuất hiện */
+  transform: translateY(10px);
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+/* Hiệu ứng xuất hiện mượt mà cho menu chính */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Từng mục trong menu */
+.menu-item {
+  position: relative;
+}
+
+/* Link trong mỗi mục
+ * - Tăng padding để các mục không dính vào nhau.
+ * - Canh giữa các phần tử.
+ */
+.menu-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px; /* Tăng padding đáng kể */
+  color: var(--menu-text-color);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 15px; /* Điều chỉnh font-size cho dễ đọc */
+  transition: background-color var(--menu-transition-speed) ease, color var(--menu-transition-speed) ease;
+}
+
+/* Hiệu ứng khi di chuột qua link */
+.menu-link:hover {
+  background-color: var(--menu-hover-bg);
+  color: var(--menu-hover-text);
+}
+
+/* Mũi tên chỉ báo có menu con */
+.arrow {
+  margin-left: 15px;
+  font-size: 18px;
+  color: #bdc3c7; /* Làm màu mũi tên nhạt hơn một chút */
+  transition: transform var(--menu-transition-speed) ease;
+}
+
+/* Khi hover, mũi tên cũng dịch chuyển nhẹ */
+.menu-link:hover .arrow {
+  transform: translateX(3px);
+  color: var(--menu-hover-text);
+}
+
+/* Submenu (menu con)
+ * - Sử dụng opacity, visibility và transform để tạo hiệu ứng fade-in mượt mà.
+ * - Thay thế hoàn toàn cho 'display: none'.
+ */
+.submenu {
+  position: absolute;
+  top: -11px; /* Canh cho submenu ngang với mục cha (tinh chỉnh từ giá trị padding của .category-menu-dropdown) */
+  left: calc(100% + 5px); /* Tạo một khoảng hở nhỏ giữa menu cha và con */
+  background-color: var(--menu-background);
+  box-shadow: var(--menu-shadow);
+  border: 1px solid var(--menu-border-color);
+  border-radius: var(--menu-border-radius);
+  padding: 10px 0;
+  min-width: 240px;
+  max-width: 300px;
+  list-style: none;
+
+  /* Mặc định ẩn, chuẩn bị cho hiệu ứng */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-10px); /* Hiệu ứng trượt nhẹ từ trái sang */
+  pointer-events: none; /* Không thể tương tác khi đang ẩn */
+  transition: opacity var(--menu-transition-speed) ease, 
+              transform var(--menu-transition-speed) ease, 
+              visibility var(--menu-transition-speed);
+}
+
+/* 
+ * Khi hover vào một .menu-item, hiển thị .submenu ngay bên trong nó
+ * Thay đổi các thuộc tính để kích hoạt hiệu ứng.
+ */
+.menu-item:hover > .submenu {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto; /* Cho phép tương tác khi hiện ra */
+}
